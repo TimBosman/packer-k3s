@@ -42,8 +42,6 @@ if [ -n "$K3S_CONTROL_PLANE_HOSTNAME" ]; then
     K3S_URL="https://${K3S_CONTROL_PLANE_IP}:6443/"
     export K3S_URL
 else
-    systemctl enable kubectl-proxy
-    systemctl start kubectl-proxy &
     systemctl start kube-dashboard &
 fi
 

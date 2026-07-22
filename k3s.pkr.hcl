@@ -90,7 +90,6 @@ build {
     sources = [
       "files/k3s.service",
       "files/k3s.service.env",
-      "files/kubectl-proxy.service",
       "files/kube-dashboard.service",
     ]
     destination = "/etc/systemd/system/"
