@@ -8,13 +8,4 @@ if ! curl --silent --fail --output /dev/null https://localhost:6443/api/v1/names
   echo ""
 fi
 clear
-kubectl -n kubernetes-dashboard describe secret admin-user-token | grep ^token | awk '{ print $2 }' > /root/dashboard-token.txt
-echo ""
-echo "Your Kubernetes cluster is ready. Use this token to access the Kubernetes Dashboard:"
-echo ""
-cat /root/dashboard-token.txt
-echo ""
-echo ""
-echo "Copy/paste with Ctrl-Insert/Shift-Insert. You can also find this token at /root/dashboard-token.txt"
-echo ""
 exec /bin/bash

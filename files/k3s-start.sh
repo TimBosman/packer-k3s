@@ -41,8 +41,7 @@ if [ -n "$K3S_CONTROL_PLANE_HOSTNAME" ]; then
     K3S_CONTROL_PLANE_IP=$(host "$K3S_CONTROL_PLANE_HOSTNAME" | grep ' has address ' | awk '{print $NF}')
     K3S_URL="https://${K3S_CONTROL_PLANE_IP}:6443/"
     export K3S_URL
-else
-    systemctl start kube-dashboard &
+
 fi
 
 /usr/local/bin/k3s "$K3S_CMD" ${K3S_FLAGS} ${INSTALL_K3S_EXEC}

@@ -89,8 +89,7 @@ build {
   provisioner "file" {
     sources = [
       "files/k3s.service",
-      "files/k3s.service.env",
-      "files/kube-dashboard.service",
+      "files/k3s.service.env"
     ]
     destination = "/etc/systemd/system/"
   }
@@ -114,15 +113,4 @@ build {
     destination = "/usr/bin/start.sh"
   }
 
-  provisioner "shell" {
-    inline = ["mkdir -p /opt/kube-dashboard"]
-  }
-
-  provisioner "file" {
-    sources = [
-      "files/dashboard.yml",
-      "files/dashboard-sa.yml",
-    ]
-    destination = "/opt/kube-dashboard/"
-  }
 }
